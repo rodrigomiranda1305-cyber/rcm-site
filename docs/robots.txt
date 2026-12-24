@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rodrigomiranda1305-cyber.github.io/rcm-site/sitemap.xml
