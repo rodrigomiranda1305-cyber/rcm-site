@@ -3,7 +3,7 @@
   var C = window.RCM_SITE, d = document, $ = function (s) { return d.querySelector(s); };
   function mede(evento, origem) {
     (window.dataLayer = window.dataLayer || []).push({ event: evento, origem: origem, pagina: location.pathname });
-    if (window.fbq) fbq('track', evento === 'lead_formulario' ? 'Lead' : 'Contact', { origem: origem });
+    if (window.fbq) evento === 'lead_formulario' ? fbq('track', 'Lead', { origem: origem }) : evento === 'clique_whatsapp' ? fbq('track', 'Contact', { origem: origem }) : fbq('trackCustom', evento, { origem: origem });
     if (window.gtag) gtag('event', evento, { origem: origem });
   }
   function zap(texto) { return 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(texto); }
@@ -20,13 +20,30 @@
     r.querySelector('a').href = zap(o.msg);
   });
 
-  // vídeo: só carrega quando aparece; botão para pausar
+  var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // máquinas: cada chave liga e desliga; fora da tela a animação para
+  d.querySelectorAll('[data-maq]').forEach(function (p) {
+    var b = p.querySelector('.chave'), t = b.querySelector('span'), mexeu = false;
+    b.setAttribute('role', 'switch');
+    function liga(sim) { p.classList.toggle('on', sim); b.setAttribute('aria-checked', sim); t.textContent = sim ? b.dataset.desliga : b.dataset.liga; }
+    var nome = p.querySelector('img[alt]:not([alt=""])'); if (nome) b.setAttribute('aria-label', 'Ligar: ' + nome.alt);
+    liga(false);
+    b.onclick = function () { mexeu = true; liga(!p.classList.contains('on')); mede('ligou_maquina', p.dataset.maq); };
+    new IntersectionObserver(function (l) {
+      var v = l[0].intersectionRatio; p.classList.toggle('fora', v === 0);
+      if (v >= .55 && !mexeu && !quieto && p.dataset.maq !== 'elevador') { mexeu = true; liga(true); }
+    }, { threshold: [0, .55] }).observe(p);
+  });
+
+  // vídeo: toca mudo quando aparece; "Ouvir com som" recomeça com áudio
   var v = $('.filme video');
   if (v) {
-    var b = $('.filme button'), parado = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    var rotulo = function () { b.textContent = v.paused ? 'Ver vídeo' : 'Pausar'; };
-    v.addEventListener('play', rotulo); v.addEventListener('pause', rotulo);
-    b.onclick = function () { parado = !v.paused; v.paused ? v.play() : v.pause(); };
+    var som = $('.filme .som'), pausa = $('.filme .pausa'), parado = quieto || (navigator.connection && navigator.connection.saveData);
+    var rotulo = function () { pausa.textContent = v.paused ? 'Tocar' : 'Pausar'; pausa.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo'); som.textContent = v.muted ? 'Ouvir com som' : 'Tirar o som'; };
+    ['play', 'pause', 'volumechange'].forEach(function (n) { v.addEventListener(n, rotulo); }); rotulo();
+    pausa.onclick = function () { parado = !v.paused; v.paused ? v.play() : v.pause(); };
+    som.onclick = function () { if (v.muted) { v.muted = false; v.currentTime = 0; parado = false; v.play(); mede('video_com_som', 'video'); } else v.muted = true; };
     new IntersectionObserver(function (l) {
       if (l[0].isIntersecting && !parado) v.play().catch(function () {}); else if (!l[0].isIntersecting) v.pause();
     }, { threshold: .3 }).observe(v);
