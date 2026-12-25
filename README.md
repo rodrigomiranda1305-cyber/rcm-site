@@ -8,7 +8,8 @@ Site estático (HTML, CSS e um JS pequeno), publicado pelo GitHub Pages a partir
 ## Onde fica cada coisa
 - Textos das páginas, vídeo e máquinas: `fontes/conteudo.py`. Guias: `fontes/guias.py`.
 - Visual: `fontes/estilo.css`. Comportamento (chaves, vídeo, formulário, medição): `fontes/site.js`.
-- Máquinas que ligam e desligam: `fontes/maquinas.py` (peças e movimento) e `fontes/preparar_maquinas.py` (corta as fotos em peças; também gera a foto do topo e as fotos do WhatsApp).
+- Máquinas: `fontes/maquinas.py` (só o elevador sobe e desce) e `fontes/preparar_maquinas.py` (corta as fotos em peças; também gera a foto do topo e as fotos do WhatsApp).
+- Foto do topo sem nada em volta: `../originais/montar_fachada_limpa.py`.
 - Fotos do funil e do Drive: `fontes/preparar_imagens.py`.
 - Originais das fotos e montagem do vídeo: pasta `../originais`, fora deste repositório.
 - WhatsApp, domínio, Pixel, GA4 e banco de leads: `fontes/config.json`.
@@ -16,7 +17,8 @@ Site estático (HTML, CSS e um JS pequeno), publicado pelo GitHub Pages a partir
 ## Regras do conteúdo
 - Elevador só de 2,5 e 4 toneladas (sem 5 t).
 - Alinhador, balanceadora e desmontadora só em foto preta.
-- Foto do topo: loja com o caminhão lotado. Falta entrar a foto real da equipe na frente do caminhão.
+- Foto do topo: só a loja e o caminhão lotado, sem vizinhança, com o branco reluzente. A foto da equipe fica para depois (Rodrigo, 24/12/2026).
+- Elevador sozinho em destaque e só ele com animação; as outras máquinas ficam paradas (Rodrigo, 24/12/2026).
 
 ## Para valer (sair da prévia)
 1. Em `fontes/config.json`, troque `base` pelo domínio próprio e ponha `previa: false` (libera o Google).

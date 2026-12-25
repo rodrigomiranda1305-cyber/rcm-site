@@ -10,11 +10,11 @@ def poli(tam, pts, pluma=.8):
     m = Image.new('L', (tam[0] * 2, tam[1] * 2)); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in pts], fill=255); return m.resize(tam, Image.LANCZOS).filter(ImageFilter.GaussianBlur(pluma))
 
 # --- topo: fachada com o caminhão lotado
-h = Image.open(f'{ORI}/fachada-caminhao-lotado.png').convert('RGB'); h = ImageEnhance.Color(h).enhance(1.06)
+h = Image.open(f'{ORI}/fachada-limpa.png').convert('RGB'); 
 W, H = h.size; print('topo', h.size)
 l = h.crop((0, 150, W, 1150)); grava(l.resize((2400, round(2400 * l.height / l.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores', 78); grava(l.resize((1400, round(1400 * l.height / l.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores-1400', 74)
-c = h.crop((700, 170, 1960, 1130)); grava(c.resize((900, round(900 * c.height / c.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores-cel', 74)
-s = ImageOps.fit(h, (1200, 630), Image.LANCZOS, centering=(.5, .55)); g = h.crop((660, 180, 2380, 1083)).resize((1200, 630), Image.LANCZOS); g.save(f'{SAI}/compartilhar.jpg', quality=84)
+c = h.crop((690, 176, 2350, 1166)); grava(c.resize((900, round(900 * c.height / c.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores-cel', 74)
+s = ImageOps.fit(h, (1200, 630), Image.LANCZOS, centering=(.5, .55)); g = h.crop((640, 190, 2400, 1114)).resize((1200, 630), Image.LANCZOS); g.save(f'{SAI}/compartilhar.jpg', quality=84)
 
 # --- fotos do WhatsApp da equipe
 def melhora(im):
@@ -39,16 +39,6 @@ foto('wpp-3.jpg', 'desmontadora-de-pneus-rcm-na-loja', (3, 4), (.5, .2))
 foto('wpp-190.jpg', 'rampa-de-alinhamento-preta-instalada', (4, 3), corte=(0, .3, 1, .95))
 foto('wpp-103.jpg', 'rampa-de-alinhamento-em-loja', (3, 4))
 foto('rampa.png', 'rampa-de-alinhamento-pneumatica-preta-amarela', (1, 1))
-
-# --- rampa: galpão com pernas e bases + duas pistas que descem
-r = Image.open(f'{ORI}/rampa.png').convert('RGB'); v = Image.open(f'{ORI}/rampa-galpao-vazio.png').convert('RGB').resize(r.size, Image.LANCZOS)
-DIR = [(362, 538), (372, 515), (398, 480), (420, 467), (578, 345), (640, 285), (758, 165), (772, 128), (835, 76), (868, 53), (884, 54), (884, 36), (994, 35), (994, 96), (920, 205), (640, 581), (634, 578), (634, 556), (600, 586)]
-ESQ = [(0, 387), (160, 302), (186, 294), (455, 148), (470, 138), (560, 84), (590, 74), (600, 62), (634, 52), (633, 37), (724, 37), (730, 56), (732, 90), (185, 463), (178, 461), (134, 484), (122, 470), (116, 452), (72, 466), (0, 456)]
-fundo = r.copy()
-for p in (DIR, ESQ): fundo.paste(v, (0, 0), poli(r.size, p, .8).filter(ImageFilter.MaxFilter(5)))
-grava(fundo.resize((800, 798), Image.LANCZOS), 'maq-rampa-fundo', 78)
-for n, p in (('dir', DIR), ('esq', ESQ)):
-    q = r.convert('RGBA'); q.putalpha(poli(r.size, p)); grava(q.resize((800, 798), Image.LANCZOS), f'maq-rampa-{n}', 80)
 
 def rec(nome):
     im = Image.open(f'{REC}/{nome}.png').convert('RGBA'); return im.crop(im.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
