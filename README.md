@@ -23,6 +23,7 @@ Site estático (HTML, CSS e um JS pequeno), publicado pelo GitHub Pages a partir
 ## Regras do conteúdo
 - Rampa sempre toda preta: `../originais/rampas_pretas.py` troca a tinta amarela ou azul nas fotos (Rodrigo, 25/12/2026).
 - Sem a seção "O que os clientes dizem" (Rodrigo, 25/12/2026). O vídeo dos clientes fica.
+- Botão, formulário e mensagens falam só em "cadastro" ("Fazer cadastro", "Cadastrar"), nunca em "dados" (Rodrigo, 25/12/2026). Só a política de privacidade usa "dados", por ser o termo da lei.
 - Elevador só de 2,5 e 4 toneladas (sem 5 t).
 - Alinhador, balanceadora e desmontadora só em foto preta.
 - Foto do topo: loja e caminhão lotado centralizados, letreiro todo branco, cidade em volta (feita por IA), branco reluzente. A frase fica fora do céu, em branco no azul. Sem pessoas: o Rodrigo testou a montagem com os três em 25/12/2026 e voltou para a foto sem eles (`"foto_topo": "loja"`).

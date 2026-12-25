@@ -46,12 +46,12 @@ p,dd,li{text-wrap:pretty}
 .faixa p{max-width:none;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.5}
 .faixa .acoes{justify-content:center;margin-top:14px}.faixa .nota{margin-top:14px;font-size:1rem;color:#dfe1ff}
 
-/* equipamentos: o elevador sozinho, saindo da borda da tela; as outras máquinas paradas, cada uma ao lado de uma foto dela em uso */
+/* equipamentos: o elevador sozinho, no centro (no celular a caixa vai de borda a borda); as outras máquinas paradas, cada uma ao lado de uma foto dela em uso */
 .vitrine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(28px,4vw,56px);margin-top:44px}
 .palco{--h:300px;position:relative;height:calc(var(--h) + 80px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:36px;overflow:hidden;background:linear-gradient(#eceef3 0 74%,#d9dce3 74%)}
 .palco-elevador{--h:clamp(400px,38vw,540px);height:calc(var(--h) + 84px);padding-bottom:40px}
 .item-elevador{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}
-.item-elevador .palco{margin-left:calc(var(--borda)*-1);border-radius:var(--canto)}
+.item-elevador .palco{border-radius:var(--canto)}
 .dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.dupla>img{width:100%;height:100%;object-fit:cover}.dupla .palco{height:auto;aspect-ratio:3/4;--h:min(300px,24vw)}
 .maq{position:relative;width:min(90%,calc(var(--h)*var(--p)));aspect-ratio:var(--p);flex:none}
 .maq img,.maq svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
@@ -161,7 +161,7 @@ form .bt{background:var(--laranja);color:var(--tinta)}form .bt:hover{background:
 @media(max-width:1040px){.menu{display:none}.topo .bt{margin-left:auto}}
 @media(max-width:820px){
  .vitrine{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:30px}.item-elevador{grid-template-columns:minmax(0,1fr);gap:20px}
- .vitrine .palco-elevador{--h:420px;height:auto;padding:30px 0 26px;margin-right:20px}.item-elevador .leg{padding:0}
+ .vitrine .palco-elevador{--h:420px;height:auto;padding:30px 0 26px;margin-inline:-20px;border-radius:0}.item-elevador .leg{padding:0}
  .dupla{margin-inline:-20px}.dupla .palco{--h:min(50vw,330px);padding-bottom:26px}.dupla .palco-rampa{padding:0}
  .leg{padding-top:14px}.leg h3{font-size:1.4rem}
  .posvenda{padding-top:0}.posvenda>img{position:static;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:44px}.posvenda .meio>*{max-width:none}
@@ -171,7 +171,7 @@ form .bt{background:var(--laranja);color:var(--tinta)}form .bt:hover{background:
  .mural{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.mural img{height:220px}.mural.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rodape .meio{grid-template-columns:1fr}.rodape{padding-bottom:110px}
  .barra{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:30;background:#fff;padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px #16183f2e;transition:transform .25s}
- .barra .bt{min-height:50px;padding:8px 10px;font-size:.98rem}.barra.some{transform:translateY(110%)}
+ .barra .bt{min-height:50px;padding:8px 10px;white-space:nowrap;font-size:.98rem}.barra.some{transform:translateY(110%)}
 }
 @media(max-width:700px){
  .testeira .tel{display:none}

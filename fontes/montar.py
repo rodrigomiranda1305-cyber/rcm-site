@@ -21,7 +21,7 @@ INTERESSES = ['Elevador automotivo', 'Alinhador 3D', 'Rampa de alinhamento', 'Ba
 
 def zap(msg): return f"https://wa.me/{C['whatsapp']}?text={quote(msg)}"
 def bt_zap(msg, origem, texto='Chamar no WhatsApp'): return f'<a class="bt bt-zap" href="{zap(msg)}" data-zap="{origem}"{' aria-label="Chamar no WhatsApp"' if origem == 'topo' else ''} target="_blank" rel="noopener">{ICONE}<span>{texto}</span></a>'
-def acoes(msg, origem): return f'<div class="acoes" data-acoes>{bt_zap(msg, origem)}<a class="bt bt-dados" href="#contato">Deixar meus dados</a></div>'
+def acoes(msg, origem): return f'<div class="acoes" data-acoes>{bt_zap(msg, origem)}<a class="bt bt-dados" href="#contato">Fazer cadastro</a></div>'
 
 def foto(r, nome, alt, tam='(max-width:820px) 100vw, 50vw', urgente=False):
     w, h = Image.open(f'{DOCS}/img/{nome}.webp').size
@@ -54,19 +54,19 @@ def pagina(slug, titulo, desc, corpo, msg, interesse='', ps=(), nome='', contato
     opts = ''.join(f'<option{" selected" if i == interesse else ""}>{i}</option>' for i in INTERESSES)
     form = f'''<section class="contato secao escuro" id="contato"><div class="meio"><div>
 <h2>Diga o que você precisa e a RCM chama você</h2>
-<p class="intro">Deixe seu nome e WhatsApp. Se tiver pressa, chame direto: é o mesmo atendimento.</p>
+<p class="intro">Faça seu cadastro com nome e WhatsApp. Se tiver pressa, chame direto: é o mesmo atendimento.</p>
 <div class="acoes">{bt_zap(msg, 'contato')}</div>
 <address><div><strong>Venha ver os equipamentos montados</strong>Av. Independência, Qd. 08, Lt. 16<br>Jardim Monte Cristo, Aparecida de Goiânia, GO<br>CEP 74968-350</div>
 <div><a href="https://www.google.com/maps/search/?api=1&amp;query={quote('RCM Distribuidora Av. Independência Jardim Monte Cristo Aparecida de Goiânia')}" target="_blank" rel="noopener">Abrir no Google Maps</a></div></address></div>
-<form novalidate><h3>Deixar meus dados</h3>
+<form novalidate><h3>Fazer cadastro</h3>
 <label>Nome<input name="nome" autocomplete="name" maxlength="80" required aria-describedby="erro-nome"><span class="erro" id="erro-nome" role="alert"></span></label>
 <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(62) 99999-9999" required aria-describedby="erro-whatsapp"><span class="erro" id="erro-whatsapp" role="alert"></span></label>
 <label>Cidade<input name="cidade" autocomplete="address-level2" maxlength="80"></label>
 <label>Do que você precisa?<select name="interesse">{opts}</select></label>
-<button class="bt" type="submit">Enviar meus dados</button>
+<button class="bt" type="submit">Cadastrar</button>
 <p class="aviso" role="status" hidden></p>
-<small>Usamos seus dados só para responder ao seu pedido. <a href="{r}privacidade/">Política de privacidade</a></small></form></div></section>''' if contato else ''
-    barra = f'<div class="barra">{bt_zap(msg, "barra", "WhatsApp")}<a class="bt bt-dados" href="#contato">Deixar dados</a></div>' if contato else ''
+<small>Usamos seu cadastro só para responder ao seu pedido. <a href="{r}privacidade/">Política de privacidade</a></small></form></div></section>''' if contato else ''
+    barra = f'<div class="barra">{bt_zap(msg, "barra", "WhatsApp")}<a class="bt bt-dados" href="#contato">Fazer cadastro</a></div>' if contato else ''
     cfg = json.dumps({'raiz': r, 'whatsapp': C['whatsapp'], 'leads_url': C['leads_url'], 'leads_chave': C['leads_chave'], 'escolhas': ESCOLHAS if not slug or slug == 'elevador-automotivo' else {}}, ensure_ascii=False).replace('<', '\\u003c')
     med = ''
     if C['ga4_id']: med += f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["ga4_id"]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{C["ga4_id"]}")</script>'
@@ -151,7 +151,7 @@ for g in GUIAS:
     pagina('guias/' + g['slug'], g['titulo'], g['desc'], corpo, g['msg'], g['interesse'], g['perguntas'], g['nome'], pai=('guias', 'Guias'), extra=[{"@type": "Article", "headline": g['h1'], "description": g['desc'], "image": BASE + 'img/' + COMPARTILHAR, "datePublished": "2026-12-24", "dateModified": HOJE, "author": {"@id": BASE + "#loja"}, "publisher": {"@id": BASE + "#loja"}, "mainEntityOfPage": "{url}", "inLanguage": "pt-BR"}])
 lista = ''.join(f'<li><h2><a href="{r}guias/{g["slug"]}/">{g["nome"]}</a></h2><p>{g["resumo"]}</p></li>' for g in GUIAS)
 pagina('guias', 'Guias para montar e manter a oficina | RCM Distribuidora', 'Guias da RCM para quem monta ou mantém oficina: pé-direito e piso para elevador automotivo, manutenção de elevador e rede de ar comprimido.', f'<div class="prod"><div class="meio guia"><nav class="trilha" aria-label="Você está em"><a href="{r}">Início</a><span aria-hidden="true">/</span>Guias</nav><h1>Guias para montar e manter a oficina</h1><ul class="lista-guias">{lista}</ul></div></div>', MSG, nome='Guias')
-pagina('privacidade', 'Política de privacidade | RCM Distribuidora', 'Como a RCM Distribuidora usa os dados deixados neste site.', f'<section class="secao prod"><div class="meio texto">{PRIVACIDADE}</div></section>', MSG, nome='Política de privacidade', contato=False)
+pagina('privacidade', 'Política de privacidade | RCM Distribuidora', 'Como a RCM Distribuidora usa o cadastro feito neste site.', f'<section class="secao prod"><div class="meio texto">{PRIVACIDADE}</div></section>', MSG, nome='Política de privacidade', contato=False)
 pagina('404', 'Página não encontrada | RCM Distribuidora', 'Esta página não existe.', f'<section class="secao prod"><div class="meio"><h1>Esta página não existe</h1><p class="intro">O endereço mudou ou foi digitado errado. Volte ao <a href="{BASE}">início</a> ou chame a RCM.</p>{acoes(MSG, "404").replace("#contato", BASE + "#contato")}</div></section>', MSG, contato=False, migalha=False)
 
 import re

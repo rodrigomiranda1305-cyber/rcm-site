@@ -58,7 +58,7 @@
     var a = erro('nome', nome.length < 2 ? 'Escreva o seu nome.' : ''), b = erro('whatsapp', n.length < 10 ? 'Escreva o número com DDD, por exemplo (62) 99999-9999.' : '');
     if (!a) return f.nome.focus(); if (!b) return tel.focus();
     var dados = { nome: nome, whatsapp: '55' + n, cidade: f.cidade.value.trim(), interesse: f.interesse.value, pagina: location.pathname, origem: location.search.slice(0, 300) };
-    var link = zap('Olá! Deixei meus dados no site.\nNome: ' + nome + '\nWhatsApp: ' + tel.value + (dados.cidade ? '\nCidade: ' + dados.cidade : '') + '\nPreciso de: ' + dados.interesse);
+    var link = zap('Olá! Fiz meu cadastro no site.\nNome: ' + nome + '\nWhatsApp: ' + tel.value + (dados.cidade ? '\nCidade: ' + dados.cidade : '') + '\nPreciso de: ' + dados.interesse);
     var aviso = $('.aviso');
     function mostra(t, comLink) {
       aviso.textContent = t; aviso.hidden = false;
@@ -66,12 +66,12 @@
     }
     if (!C.leads_url) {           // sem banco ligado: os dados seguem prontos pelo WhatsApp
       mede('lead_formulario', 'whatsapp'); window.open(link, '_blank', 'noopener');
-      return mostra('Seus dados estão prontos no WhatsApp. Toque em enviar por lá para a RCM receber.', true);
+      return mostra('Seu cadastro está pronto no WhatsApp. Toque em enviar por lá para a RCM receber.', true);
     }
     var bt = f.querySelector('button'); bt.disabled = true;
     fetch(C.leads_url, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.leads_chave, Prefer: 'return=minimal' }, body: JSON.stringify(dados) })
-      .then(function (r) { if (!r.ok) throw r.status; mede('lead_formulario', 'banco'); f.reset(); mostra('Recebemos seus dados. A RCM chama você no WhatsApp.'); })
-      .catch(function () { mostra('Não conseguimos gravar agora. Mande os mesmos dados pelo WhatsApp:', true); })
+      .then(function (r) { if (!r.ok) throw r.status; mede('lead_formulario', 'banco'); f.reset(); mostra('Recebemos seu cadastro. A RCM chama você no WhatsApp.'); })
+      .catch(function () { mostra('Não conseguimos gravar agora. Mande o mesmo cadastro pelo WhatsApp:', true); })
       .finally(function () { bt.disabled = false; });
   });
 })();
