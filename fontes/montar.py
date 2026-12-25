@@ -106,13 +106,13 @@ DADOS_VIDEO = {"@type": "VideoObject", "name": VIDEO['nome'], "description": VID
 def mural(r, itens, tam): return f'<div class="mural{" dois" if len(itens) == 2 else ""}">' + ''.join(f'<figure{" class=larga" if l else ""}>{foto(r, n, a, "(max-width:820px) 100vw, 50vw" if l else tam)}<figcaption>{c}</figcaption></figure>' for n, a, c, l in itens) + '</div>'
 
 def home():
-    H = HOME; r = '{r}'; topo = 'fachada-rcm-caminhao-elevadores'
+    H = HOME; r = '{r}'; topo = 'rcm-distribuidora-fachada-caminhao-elevadores'
     def links(n, s, t, m):
         if n == 'elevador': return f'<div class="acoes">{bt_zap(m, "equipamento-elevador", "Pedir preço no WhatsApp")}<a class="bt bt-dados" href="{r}{s}/">Ver detalhes<span class="so-leitor"> do elevador</span></a></div>'
         return f'<p class="links"><a href="{zap(m)}" data-zap="equipamento-{n}" target="_blank" rel="noopener">Pedir preço no WhatsApp</a><a href="{r}{s}/" aria-label="Ver detalhes: {t}">Ver detalhes</a></p>'
     maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt))}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
     corpo = f'''<section class="frente"><h1>{H['h1']}</h1>
-<picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="537"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="804" alt="Caminhão da RCM lotado de elevadores automotivos embalados em frente à loja RCM Distribuidora, em Aparecida de Goiânia" fetchpriority="high"></picture>
+<picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="540"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="818" alt="Caminhão da RCM lotado de elevadores automotivos embalados em frente à loja RCM Distribuidora, em Aparecida de Goiânia" fetchpriority="high"></picture>
 <div class="faixa escuro"><p>{H['sub']}</p>{acoes(H['msg'], 'abertura')}<p class="nota">{H['nota']}</p></div></section>
 <section class="secao" id="equipamentos"><div class="meio"><h2>Equipamentos para oficina, auto center e borracharia</h2><p class="intro">A RCM entrega, monta e ensina a usar.</p><div class="vitrine">{maqs}</div></div></section>
 <section class="secao posvenda escuro" id="assistencia"><div class="meio"><div><h2>Assistência técnica e pós-venda</h2><p class="intro">Elevador parado é box parado. Por isso quem vende é quem atende: a RCM tem técnicos próprios e é assistência autorizada Krebs.</p>

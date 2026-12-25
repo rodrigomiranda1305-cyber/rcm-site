@@ -9,12 +9,12 @@ def grava(im, nome, q=80): im.save(f'{SAI}/{nome}.webp', quality=q, method=6); p
 def poli(tam, pts, pluma=.8):
     m = Image.new('L', (tam[0] * 2, tam[1] * 2)); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in pts], fill=255); return m.resize(tam, Image.LANCZOS).filter(ImageFilter.GaussianBlur(pluma))
 
-# --- topo: fachada com o caminhão lotado
-h = Image.open(f'{ORI}/fachada-limpa.png').convert('RGB'); 
-W, H = h.size; print('topo', h.size)
-l = h.crop((0, 150, W, 1150)); grava(l.resize((2400, round(2400 * l.height / l.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores', 78); grava(l.resize((1400, round(1400 * l.height / l.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores-1400', 74)
-c = h.crop((690, 176, 2350, 1166)); grava(c.resize((900, round(900 * c.height / c.width)), Image.LANCZOS), 'fachada-rcm-caminhao-elevadores-cel', 74)
-s = ImageOps.fit(h, (1200, 630), Image.LANCZOS, centering=(.5, .55)); g = h.crop((640, 190, 2400, 1114)).resize((1200, 630), Image.LANCZOS); g.save(f'{SAI}/compartilhar.jpg', quality=84)
+# --- topo: loja e caminhão centralizados, com a cidade em volta (originais/montar_fachada_cidade.py)
+h = Image.open(f'{ORI}/fachada-cidade.png').convert('RGB'); W, H = h.size; TOPO = 'rcm-distribuidora-fachada-caminhao-elevadores'
+l = h.crop((0, 130, W, 1130))
+for larg, suf, q in ((2400, '', 80), (1400, '-1400', 78)): grava(l.resize((larg, round(larg * l.height / l.width)), Image.LANCZOS), TOPO + suf, q)
+c = h.crop((600, 130, 2335, 1170)); grava(c.resize((900, 540), Image.LANCZOS), TOPO + '-cel', 78)
+h.crop((480, 110, 2455, 1147)).resize((1200, 630), Image.LANCZOS).save(f'{SAI}/compartilhar.jpg', quality=86)
 
 # --- fotos do WhatsApp da equipe
 def melhora(im):
@@ -58,16 +58,10 @@ B = np.zeros_like(A); B[262:362, 0:404] = A[262:362, 0:404]; B[262:362, 698:] = 
 for x in range(404, 698): B[262:362, x] = A[262:362, 300 + (x - 404) % 100]
 corpo = fora(fora(a, cx(-5, 255, 509, 334)), cx(601, 255, L + 5, 334)); corpo = fora(fora(corpo, cx(-5, 330, 403, 365)), cx(699, 330, L + 5, 365))
 branco = Image.new('RGBA', a.size); d = ImageDraw.Draw(branco); d.rectangle((408, 338, 694, 504), fill='white'); d.rectangle((463, 858, 651, 972), fill='white'); branco.alpha_composite(corpo)
-grava(tela(Image.fromarray(B), L, T), 'maq-alinhador-barra'); grava(tela(branco, L, T), 'maq-alinhador-corpo')
+tudo = Image.fromarray(B); tudo.alpha_composite(branco); grava(tela(tudo, L, T), 'maq-alinhador')
 
-# --- balanceadora: corpo (a roda é desenhada por cima)
-b = rec('balanceadora'); grava(tela(b, 860, 1198), 'maq-balanceadora-corpo')
-
-# --- desmontadora: o braço desce até o pneu
-m = rec('desmontadora'); LB, TB = m.size; hx = [(254, 236), (293, 236), (293, 470), (302, 476), (302, 500), (336, 520), (318, 534), (296, 538), (284, 560), (262, 556), (268, 530), (254, 500)]
-braco = so(m, hx, cx(238, 0, 304, 106)); corpo = fora(fora(m, hx), cx(238, -5, 304, 104))
-corpo_dm = corpo; B2 = np.array(braco); B2[104:240, 256:293] = B2[300:301, 256:293]; braco = Image.fromarray(B2)
-grava(tela(braco, LB, TB + 130, 0, 130), 'maq-desmontadora-braco'); grava(tela(corpo, LB, TB + 130, 0, 130), 'maq-desmontadora-corpo')
+# --- balanceadora e desmontadora: a foto original recortada, sem nada desenhado (Rodrigo, 24/12/2026)
+for n in ('balanceadora', 'desmontadora'): m = rec(n); grava(tela(m, *m.size), f'maq-{n}'); print(n, m.size)
 
 # --- elevador: colunas e base inteiras, sem os braços (peças feitas em preparar_imagens.py)
 t = Image.new('RGBA', (998, 779)); P = lambda n: Image.open(f'{ORI}/pecas-elevador/{n}.webp').convert('RGBA')
@@ -75,5 +69,3 @@ for n, xy in (('base', (300, 670)), ('col-esq-topo', (45, 0)), ('col-esq-pe', (0
 for n, y0, x in (('col-esq-meio', 345, 45), ('col-dir-meio', 340, 735)): t.paste(P(n).resize((P(n).width, 6)), (x, y0 - 1))
 base = P('base'); t2 = Image.new('RGBA', t.size); t2.paste(base.resize((484, base.height)), (258, 670)); t2.alpha_composite(t); grava(t2, 'maq-elevador-corpo', 86)
 z = Image.new('RGBA', t.size); z.paste(P('braco-esq'), (100, 364)); z.alpha_composite(P('braco-dir'), (624, 358)); grava(z, 'maq-elevador-bracos', 86)
-# peça que passa na frente do braço da desmontadora
-grava(tela(so(corpo_dm, cx(214, 100, 420, 242)), LB, TB + 130, 0, 130), 'maq-desmontadora-bloco')

@@ -22,16 +22,6 @@
 
   var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // elevador: a chave sobe e desce os braços
-  d.querySelectorAll('[data-maq]').forEach(function (p) {
-    var b = p.querySelector('.chave'), t = b.querySelector('span');
-    b.setAttribute('role', 'switch');
-    function liga(sim) { p.classList.toggle('on', sim); b.setAttribute('aria-checked', sim); t.textContent = sim ? b.dataset.desliga : b.dataset.liga; }
-    var nome = p.querySelector('img[alt]:not([alt=""])'); if (nome) b.setAttribute('aria-label', 'Subir: ' + nome.alt);
-    liga(false);
-    b.onclick = function () { liga(!p.classList.contains('on')); mede('ligou_maquina', p.dataset.maq); };
-  });
-
   // vídeo: toca mudo quando aparece; "Ouvir com som" recomeça com áudio
   var v = $('.filme video');
   if (v) {
