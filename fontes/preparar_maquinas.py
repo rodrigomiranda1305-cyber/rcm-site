@@ -9,7 +9,7 @@ def grava(im, nome, q=80): im.save(f'{SAI}/{nome}.webp', quality=q, method=6); p
 def poli(tam, pts, pluma=.8):
     m = Image.new('L', (tam[0] * 2, tam[1] * 2)); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in pts], fill=255); return m.resize(tam, Image.LANCZOS).filter(ImageFilter.GaussianBlur(pluma))
 
-# --- fotos do WhatsApp da equipe
+# --- fotos do WhatsApp da equipe (rampas pintadas de preto por originais/rampas_pretas.py)
 def melhora(im):
     im = ImageOps.autocontrast(im, cutoff=(.3, .3), preserve_tone=True); y = np.asarray(im.convert('L')).mean() / 255
     if y < .47: im = im.point(lambda v, g=max(.78, y / .47): int(255 * (v / 255) ** g))
@@ -21,7 +21,7 @@ def foto(n, nome, prop, foco=(.5, .5), corte=None, placa=()):
     a, b = prop; w = min(1100, im.width); im = melhora(ImageOps.fit(im, (w, round(w * b / a)), Image.LANCZOS, centering=foco))
     grava(im, nome, 76); im.resize((560, round(560 * b / a)), Image.LANCZOS).save(f'{SAI}/{nome}-560.webp', quality=72, method=6)
 foto('wpp-138.jpg', 'centro-automotivo-completo-rampa-alinhador-elevador', (4, 3), corte=(0, .12, 1, .8))
-foto('wpp-139.jpg', 'auto-center-rampa-alinhador-3d', (3, 4), corte=(0, .02, 1, .8))
+foto('wpp-139-preta.png', 'auto-center-rampa-preta-alinhador-3d', (3, 4), corte=(0, .02, 1, .8))
 foto('wpp-141.jpg', 'elevadores-pretos-centro-automotivo-novo', (3, 4), (.5, 1))
 foto('wpp-8.jpg', 'galpao-com-elevadores-automotivos', (4, 3), corte=(0, .2, 1, .85))
 foto('wpp-176.jpg', 'elevadores-automotivos-pretos-instalados', (3, 4))
@@ -29,9 +29,10 @@ foto('wpp-113.jpg', 'balanceadora-de-rodas-preta-instalada', (3, 4), corte=(0, .
 foto('wpp-137.jpg', 'balanceadora-de-rodas-rcm-auto-center', (3, 4))
 foto('wpp-140.jpg', 'desmontadora-de-pneus-preta-instalada', (3, 4), corte=(.2, 0, .85, .95))
 foto('wpp-3.jpg', 'desmontadora-de-pneus-rcm-na-loja', (3, 4), (.5, .2))
-foto('wpp-190.jpg', 'rampa-de-alinhamento-preta-instalada', (4, 3), corte=(0, .3, 1, .95))
-foto('wpp-103.jpg', 'rampa-de-alinhamento-em-loja', (3, 4))
-foto('rampa.png', 'rampa-de-alinhamento-pneumatica-preta-amarela', (1, 1))
+foto('wpp-190-preta.png', 'rampa-de-alinhamento-toda-preta-instalada', (4, 3), corte=(0, .3, 1, .95))
+foto('wpp-103-preta.png', 'rampa-de-alinhamento-preta-em-loja', (3, 4))
+foto('carro-na-rampa-preta.png', 'alinhador-3d-carro-na-rampa-preta', (3, 4), placa=[(500, 602, 692, 672)])
+foto('rampa-preta.png', 'rampa-de-alinhamento-pneumatica-toda-preta', (1, 1))
 
 def rec(nome):
     im = Image.open(f'{REC}/{nome}.png').convert('RGBA'); return im.crop(im.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())

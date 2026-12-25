@@ -36,7 +36,6 @@ f, d = (lambda n: f'{FUNIL}/{n}.webp'), (lambda t: next(os.path.join(DRIVE, x) f
 foto(f('loja-elevador-azul-oficina'), 'elevador-automotivo-azul-oficina', (16, 9))
 foto(f('loja-elevador-vermelho-parede-amarela'), 'elevador-automotivo-vermelho-centro-automotivo', (4, 5))
 foto(f('tipo-oficina-mecanica-elevador'), 'carro-no-elevador-automotivo', (3, 4))
-foto(d('carro na rampa'), 'alinhador-3d-carro-na-rampa', (3, 4), placa=[(500, 602, 692, 672)])
 foto(d('rampa RCM'), 'rampa-de-alinhamento-pneumatica', (3, 4), placa=[(56, 494, 152, 562)])
 for a, b, h in (('alinhador', 'alinhador-3d', 760), ('krebs_frente', 'elevador-4t', 760), ('krebs_preto_25t', 'elevador-2500', 760)): recorte(a, b, h)
 

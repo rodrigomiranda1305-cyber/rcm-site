@@ -5,7 +5,7 @@ import json, os, html, datetime, hashlib
 from urllib.parse import quote
 from PIL import Image
 import sys; sys.stdout.reconfigure(encoding='utf8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from conteudo import PAGINAS, HOME, ESCOLHAS, FALAS, PRIVACIDADE, MAQUINAS, VIDEO
+from conteudo import PAGINAS, HOME, ESCOLHAS, PRIVACIDADE, MAQUINAS, EM_USO, VIDEO
 from guias import GUIAS
 from maquinas import maquina
 
@@ -108,24 +108,25 @@ DADOS_VIDEO = {"@type": "VideoObject", "name": VIDEO['nome'], "description": VID
 
 def mural(r, itens, tam): return f'<div class="mural{" dois" if len(itens) == 2 else ""}">' + ''.join(f'<figure{" class=larga" if l else ""}>{foto(r, n, a, "(max-width:820px) 100vw, 50vw" if l else tam)}<figcaption>{c}</figcaption></figure>' for n, a, c, l in itens) + '</div>'
 
+def mosaico(r, itens): return '<div class="mosaico">' + ''.join(foto(r, n, a, '(max-width:820px) 50vw, 40vw' if i in (0, 4) else '(max-width:820px) 50vw, 20vw') for i, (n, a, c, l) in enumerate(itens)) + '</div>'
+
 def home():
     H = HOME; r = '{r}'; topo = TOPO
     def links(n, s, t, m):
         if n == 'elevador': return f'<div class="acoes">{bt_zap(m, "equipamento-elevador", "Pedir preço no WhatsApp")}<a class="bt bt-dados" href="{r}{s}/">Ver detalhes<span class="so-leitor"> do elevador</span></a></div>'
         return f'<p class="links"><a href="{zap(m)}" data-zap="equipamento-{n}" target="_blank" rel="noopener">Pedir preço no WhatsApp</a><a href="{r}{s}/" aria-label="Ver detalhes: {t}">Ver detalhes</a></p>'
-    maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt))}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
+    maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt)) if n == 'elevador' else f'<div class="dupla">{maquina(n, r, e(alt))}{foto(r, *EM_USO[n], "(max-width:820px) 50vw, 25vw")}</div>'}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
     corpo = f'''<section class="frente"><h1>{H['h1']}</h1>
 <picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="540"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="818" alt="{TOPO_ALT}" fetchpriority="high"></picture>
 <div class="faixa escuro"><p>{H['sub']}</p>{acoes(H['msg'], 'abertura')}<p class="nota">{H['nota']}</p></div></section>
 <section class="secao" id="equipamentos"><div class="meio"><h2>Equipamentos para oficina, auto center e borracharia</h2><p class="intro">A RCM entrega, monta e ensina a usar.</p><div class="vitrine">{maqs}</div></div></section>
-<section class="secao posvenda escuro" id="assistencia"><div class="meio"><div><h2>Assistência técnica e pós-venda</h2><p class="intro">Elevador parado é box parado. Por isso quem vende é quem atende: a RCM tem técnicos próprios e é assistência autorizada Krebs.</p>
-<div class="acoes">{bt_zap('Olá! Vim pelo site e preciso de assistência técnica em um equipamento.', 'assistencia', 'Chamar a assistência')}</div><p class="mais"><a href="{r}assistencia-tecnica/">O que a assistência atende</a></p></div>
-<dl><div><dt>Montagem e treinamento</dt><dd>A equipe monta, testa e ensina a usar na sua oficina.</dd></div><div><dt>Garantia</dt><dd>Se der problema na garantia, a RCM aciona o fabricante e acompanha até resolver.</dd></div><div><dt>Manutenção</dt><dd>Preventiva e conserto de elevador, rampa, alinhador, balanceadora e desmontadora.</dd></div><div><dt>Peças e rede de ar</dt><dd>Troca de peça, calibração de alinhador, mudança de lugar e rede de ar comprimido.</dd></div></dl></div></section>
-<section class="secao"><div class="meio"><h2>Loja completa, montada pela RCM</h2><p class="intro">Centro automotivo, borracharia, oficina ou troca de óleo: você conta o tamanho do galpão e o que vai atender, e a RCM ajuda a definir as máquinas, a ordem de compra e a rede de ar. <a href="{r}montar-centro-automotivo/">Ver o que entra em uma loja completa</a></p>{mural(r, H['mural'], '(max-width:820px) 50vw, 25vw')}</div></section>
-<section class="secao cinza" id="video"><div class="meio par video-par">{video(r)}<div><h2>Quem compra na RCM recomenda</h2><p class="intro">Veja os clientes com o elevador montado e conheça o estoque para o seu centro automotivo.</p><ol class="passos">{''.join(f'<li><h3>{t}</h3><p>{x}</p></li>' for t, x in H['passos'])}</ol>{acoes(H['msg'], 'video')}
+<section class="secao posvenda escuro" id="assistencia">{foto(r, 'carro-no-elevador-automotivo', 'Carro em cima do elevador automotivo em uma oficina', '(max-width:820px) 100vw, 38vw')}<div class="meio"><h2>Assistência técnica e pós-venda</h2><p class="intro">A RCM tem técnicos próprios e é assistência autorizada Krebs. Quem vendeu e montou também faz a manutenção.</p>
+<dl><div><dt>Montagem e treinamento</dt><dd>A equipe monta, testa e ensina a usar na sua oficina.</dd></div><div><dt>Garantia</dt><dd>Se der problema na garantia, a RCM aciona o fabricante e acompanha até resolver.</dd></div><div><dt>Manutenção</dt><dd>Preventiva e conserto de elevador, rampa, alinhador, balanceadora e desmontadora.</dd></div><div><dt>Peças e rede de ar</dt><dd>Troca de peça, calibração de alinhador, mudança de lugar e rede de ar comprimido.</dd></div></dl>
+<div class="acoes">{bt_zap('Olá! Vim pelo site e preciso de assistência técnica em um equipamento.', 'assistencia', 'Chamar a assistência')}<a class="mais" href="{r}assistencia-tecnica/">O que a assistência atende</a></div></div></section>
+<section class="loja"><div class="meio"><h2>Loja completa, montada pela RCM</h2><p class="intro">Centro automotivo, borracharia, oficina ou troca de óleo: você conta o tamanho do galpão e o que vai atender, e a RCM ajuda a definir as máquinas, a ordem de compra e a rede de ar. <a href="{r}montar-centro-automotivo/">Ver o que entra em uma loja completa</a></p></div>{mosaico(r, H['mural'])}</section>
+<section class="secao cinza" id="video"><div class="meio par video-par">{video(r)}<div><h2>Quem compra na RCM recomenda</h2><p class="intro">Veja os clientes com o elevador montado e conheça o estoque para o seu centro automotivo.</p><h3 class="como">Como é a compra</h3><ol class="passos">{''.join(f'<li><strong>{t}</strong><p>{x}</p></li>' for t, x in H['passos'])}</ol>{acoes(H['msg'], 'video')}
 <details class="falado"><summary>Ler o que é dito no vídeo</summary><p>{VIDEO['falas']}</p></details></div></div></section>
-<section class="secao"><div class="meio"><h2>O que os clientes dizem</h2><div class="falas">{''.join(f'<blockquote><p>{x}</p><footer>{n}</footer></blockquote>' for n, x in FALAS)}</div></div></section>
-<section class="secao cinza"><div class="meio"><h2>Perguntas de quem está comprando</h2>{perguntas(H['perguntas'])}<p class="intro">Está planejando a oficina? Veja os guias: {', '.join(f'<a href="{r}guias/{g["slug"]}/">{g["nome"].lower()}</a>' for g in GUIAS)}.</p></div></section>'''
+<section class="secao" id="perguntas"><div class="meio faq"><div><h2>Perguntas de quem está comprando</h2><p class="intro">Está planejando a oficina? Veja os guias:</p><ul class="guias-links">{''.join(f'<li><a href="{r}guias/{g["slug"]}/">{g["nome"]}</a></li>' for g in GUIAS)}</ul></div>{perguntas(H['perguntas'])}</div></section>'''
     pagina('', H['titulo'], H['desc'], corpo, H['msg'], ps=H['perguntas'], extra=[DADOS_VIDEO, {"@type": "ItemList", "name": "Equipamentos para oficina", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": m[2], "url": BASE + m[1] + '/'} for i, m in enumerate(MAQUINAS)]}],
            cab=f'<link rel="preload" as="image" media="(max-width:700px)" href="{{r}}img/{topo}-cel.webp"><link rel="preload" as="image" media="(min-width:701px)" href="{{r}}img/{topo}.webp" imagesrcset="{{r}}img/{topo}-1400.webp 1400w, {{r}}img/{topo}.webp 2400w" imagesizes="100vw">')
 
