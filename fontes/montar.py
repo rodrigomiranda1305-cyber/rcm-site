@@ -5,7 +5,7 @@ import json, os, html, datetime, hashlib
 from urllib.parse import quote
 from PIL import Image
 import sys; sys.stdout.reconfigure(encoding='utf8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from conteudo import PAGINAS, HOME, ESCOLHAS, PRIVACIDADE, MAQUINAS, EM_USO, VIDEO
+from conteudo import PAGINAS, HOME, ESCOLHAS, PRIVACIDADE, MAQUINAS, VIDEO
 from guias import GUIAS
 from maquinas import maquina
 
@@ -113,9 +113,9 @@ def mosaico(r, itens): return '<div class="mosaico">' + ''.join(foto(r, n, a, '(
 def home():
     H = HOME; r = '{r}'; topo = TOPO
     def links(n, s, t, m):
-        if n == 'elevador': return f'<div class="acoes">{bt_zap(m, "equipamento-elevador", "Pedir preço no WhatsApp")}<a class="bt bt-dados" href="{r}{s}/">Ver detalhes<span class="so-leitor"> do elevador</span></a></div>'
-        return f'<p class="links"><a href="{zap(m)}" data-zap="equipamento-{n}" target="_blank" rel="noopener">Pedir preço no WhatsApp</a><a href="{r}{s}/" aria-label="Ver detalhes: {t}">Ver detalhes</a></p>'
-    maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt)) if n == 'elevador' else f'<div class="dupla">{maquina(n, r, e(alt))}{foto(r, *EM_USO[n], "(max-width:820px) 50vw, 25vw")}</div>'}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
+        if n == 'elevador': return f'<div class="acoes">{bt_zap(m, "equipamento-elevador", "Pedir preço no WhatsApp")}</div>'
+        return f'<p class="links"><a href="{zap(m)}" data-zap="equipamento-{n}" target="_blank" rel="noopener">Pedir preço no WhatsApp</a></p>'
+    maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt))}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
     corpo = f'''<section class="frente"><h1>{H['h1']}</h1>
 <picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="540"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="818" alt="{TOPO_ALT}" fetchpriority="high"></picture>
 <div class="faixa escuro"><p>{H['sub']}</p>{acoes(H['msg'], 'abertura')}<p class="nota">{H['nota']}</p></div></section>

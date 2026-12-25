@@ -17,7 +17,7 @@ Site estático (HTML, CSS e um JS pequeno), publicado pelo GitHub Pages a partir
 
 ## Visual (25/12/2026)
 - A única curva é o canto de cima à direita, tirado do logo da RCM (`--canto`). Foto reta; botão e campo com 4px.
-- Cada máquina da página inicial fica ao lado de uma foto dela em uso (`EM_USO` em `conteudo.py`). Nada de colunas iguais, bolinha numerada, risquinho laranja em cima de item ou fundo listrado.
+- Equipamentos da página inicial: elevador grande em cima, as outras quatro lado a lado (duas a duas no celular), só a foto da máquina, sem "Ver detalhes" (Rodrigo, 25/12/2026: preferiu assim às fotos em uso ao lado). Tocar na foto ou no nome abre a página da máquina. Nada de bolinha numerada, risquinho laranja em cima de item ou fundo listrado.
 - Antes de publicar mudança de visual, rode o detector de "cara de IA" (Impeccable, grátis, github.com/pbakaus/impeccable), sem telemetria: `DO_NOT_TRACK=1 npx -y impeccable@4.13.20 detect http://endereço-local/`. Em 25/12 deu zero em 6 páginas.
 
 ## Regras do conteúdo
