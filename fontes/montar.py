@@ -12,6 +12,9 @@ from maquinas import maquina
 AQUI = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(AQUI, '..', 'docs')
 C = json.load(open(os.path.join(AQUI, 'config.json'), encoding='utf8')); BASE = C['base']; HOJE = datetime.date.today().isoformat()
 e = lambda s: html.escape(s, quote=True)
+# foto do topo: "equipe" (os três na frente do caminhão) ou "loja" (só a loja e o caminhão); troque em config.json e monte de novo
+TOPO, COMPARTILHAR, TOPO_ALT = {'equipe': ('equipe-rcm-distribuidora-fachada-caminhao', 'compartilhar-equipe.jpg', 'Equipe da RCM de uniforme em frente ao caminhão lotado de elevadores automotivos, na loja RCM Distribuidora em Aparecida de Goiânia'),
+    'loja': ('rcm-distribuidora-fachada-caminhao-elevadores', 'compartilhar.jpg', 'Caminhão da RCM lotado de elevadores automotivos embalados em frente à loja RCM Distribuidora, em Aparecida de Goiânia')}[C['foto_topo']]
 ICONE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.100 8.100 0 1 1 12 20.100Zm4.500-6c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.8.900-1 2-.6 3.100a11 11 0 0 0 4.200 4.700c2 .9 2.800 1 3.800.8.600-.1 1.500-.6 1.700-1.200.2-.600.2-1.100.1-1.200l-.4-.1Z"/></svg>'
 NAV = [('#equipamentos', 'Equipamentos'), ('montar-centro-automotivo/', 'Loja completa'), ('assistencia-tecnica/', 'Assistência e pós-venda'), ('guias/', 'Guias'), ('#contato', 'Contato')]
 INTERESSES = ['Elevador automotivo', 'Alinhador 3D', 'Rampa de alinhamento', 'Balanceadora', 'Desmontadora de pneus', 'Montar uma loja completa', 'Assistência técnica', 'Outro equipamento']
@@ -30,7 +33,7 @@ def perguntas(ps): return '<div class="perguntas">' + ''.join(f'<details><summar
 
 LOJA = {"@type": "Store", "@id": BASE + "#loja", "name": "RCM Distribuidora", "legalName": "RCM Distribuidora de Máquinas Equipamentos Peças e Serviços Ltda", "taxID": "05.582.129/0001-79",
         "description": "Venda, entrega, montagem e assistência de equipamentos para oficina: elevador automotivo, alinhador 3D, rampa, balanceadora e desmontadora.", "url": BASE, "logo": BASE + "img/logo-rcm-distribuidora.svg",
-        "image": BASE + "img/compartilhar.jpg", "telephone": "+55 62 99607-8204", "foundingDate": "1989",
+        "image": BASE + "img/" + COMPARTILHAR, "telephone": "+55 62 99607-8204", "foundingDate": "1989",
         "address": {"@type": "PostalAddress", "streetAddress": "Av. Independência, Qd. 08, Lt. 16, Jardim Monte Cristo", "addressLocality": "Aparecida de Goiânia", "addressRegion": "GO", "postalCode": "74968-350", "addressCountry": "BR"},
         "hasMap": "https://www.google.com/maps/search/?api=1&query=" + quote("RCM Distribuidora Av. Independência Jardim Monte Cristo Aparecida de Goiânia"),
         "contactPoint": {"@type": "ContactPoint", "telephone": "+55 62 99607-8204", "contactType": "sales", "areaServed": "BR", "availableLanguage": "pt-BR"},
@@ -39,7 +42,7 @@ LOJA = {"@type": "Store", "@id": BASE + "#loja", "name": "RCM Distribuidora", "l
         "areaServed": [{"@type": "City", "name": "Goiânia"}, {"@type": "City", "name": "Aparecida de Goiânia"}, {"@type": "State", "name": "Goiás"}, {"@type": "State", "name": "Distrito Federal"}],
         "sameAs": ["https://www.instagram.com/rcm.equipamentos/", "https://www.facebook.com/rcmequipamentos.com.br/"]}
 
-def pagina(slug, titulo, desc, corpo, msg, interesse='', ps=(), nome='', contato=True, img='compartilhar.jpg', migalha=True, extra=(), pai=None, cab=''):
+def pagina(slug, titulo, desc, corpo, msg, interesse='', ps=(), nome='', contato=True, img=COMPARTILHAR, migalha=True, extra=(), pai=None, cab=''):
     r = '../' * (slug.count('/') + 1) if slug else './'; url = BASE + (slug + '/' if slug else '')
     if slug == '404': r = BASE
     g = [LOJA, {"@type": "WebPage", "@id": url, "url": url, "name": titulo, "description": desc, "inLanguage": "pt-BR", "about": {"@id": BASE + "#loja"}}]
@@ -106,13 +109,13 @@ DADOS_VIDEO = {"@type": "VideoObject", "name": VIDEO['nome'], "description": VID
 def mural(r, itens, tam): return f'<div class="mural{" dois" if len(itens) == 2 else ""}">' + ''.join(f'<figure{" class=larga" if l else ""}>{foto(r, n, a, "(max-width:820px) 100vw, 50vw" if l else tam)}<figcaption>{c}</figcaption></figure>' for n, a, c, l in itens) + '</div>'
 
 def home():
-    H = HOME; r = '{r}'; topo = 'rcm-distribuidora-fachada-caminhao-elevadores'
+    H = HOME; r = '{r}'; topo = TOPO
     def links(n, s, t, m):
         if n == 'elevador': return f'<div class="acoes">{bt_zap(m, "equipamento-elevador", "Pedir preço no WhatsApp")}<a class="bt bt-dados" href="{r}{s}/">Ver detalhes<span class="so-leitor"> do elevador</span></a></div>'
         return f'<p class="links"><a href="{zap(m)}" data-zap="equipamento-{n}" target="_blank" rel="noopener">Pedir preço no WhatsApp</a><a href="{r}{s}/" aria-label="Ver detalhes: {t}">Ver detalhes</a></p>'
     maqs = ''.join(f'''<article class="item item-{n}">{maquina(n, r, e(alt))}<div class="leg"><h3><a href="{r}{s}/">{t}</a></h3><p>{x}</p>{links(n, s, t, m)}</div></article>''' for n, s, t, x, m, alt in MAQUINAS)
     corpo = f'''<section class="frente"><h1>{H['h1']}</h1>
-<picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="540"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="818" alt="Caminhão da RCM lotado de elevadores automotivos embalados em frente à loja RCM Distribuidora, em Aparecida de Goiânia" fetchpriority="high"></picture>
+<picture><source media="(max-width:700px)" srcset="{r}img/{topo}-cel.webp" width="900" height="540"><img src="{r}img/{topo}.webp" srcset="{r}img/{topo}-1400.webp 1400w, {r}img/{topo}.webp 2400w" sizes="100vw" width="2400" height="818" alt="{TOPO_ALT}" fetchpriority="high"></picture>
 <div class="faixa escuro"><p>{H['sub']}</p>{acoes(H['msg'], 'abertura')}<p class="nota">{H['nota']}</p></div></section>
 <section class="secao" id="equipamentos"><div class="meio"><h2>Equipamentos para oficina, auto center e borracharia</h2><p class="intro">A RCM entrega, monta e ensina a usar.</p><div class="vitrine">{maqs}</div></div></section>
 <section class="secao posvenda escuro" id="assistencia"><div class="meio"><div><h2>Assistência técnica e pós-venda</h2><p class="intro">Elevador parado é box parado. Por isso quem vende é quem atende: a RCM tem técnicos próprios e é assistência autorizada Krebs.</p>
@@ -144,7 +147,7 @@ for g in GUIAS:
     outros = ''.join(f'<a href="{r}guias/{q["slug"]}/">{q["nome"]}</a>' for q in GUIAS if q is not g)
     corpo = f'''<div class="prod"><div class="meio guia"><nav class="trilha" aria-label="Você está em"><a href="{r}">Início</a><span aria-hidden="true">/</span><a href="{r}guias/">Guias</a><span aria-hidden="true">/</span>{g['nome']}</nav><article class="texto"><h1>{g['h1']}</h1>{g['texto']}</article>{acoes(g['msg'], 'guia-' + g['slug'])}</div>
 <section class="secao cinza"><div class="meio"><h2>Perguntas frequentes</h2>{perguntas(g['perguntas'])}<h2 style="margin-top:64px">Outros guias</h2><nav class="outros" aria-label="Outros guias">{outros}</nav></div></section></div>'''
-    pagina('guias/' + g['slug'], g['titulo'], g['desc'], corpo, g['msg'], g['interesse'], g['perguntas'], g['nome'], pai=('guias', 'Guias'), extra=[{"@type": "Article", "headline": g['h1'], "description": g['desc'], "image": BASE + 'img/compartilhar.jpg', "datePublished": "2026-12-24", "dateModified": HOJE, "author": {"@id": BASE + "#loja"}, "publisher": {"@id": BASE + "#loja"}, "mainEntityOfPage": "{url}", "inLanguage": "pt-BR"}])
+    pagina('guias/' + g['slug'], g['titulo'], g['desc'], corpo, g['msg'], g['interesse'], g['perguntas'], g['nome'], pai=('guias', 'Guias'), extra=[{"@type": "Article", "headline": g['h1'], "description": g['desc'], "image": BASE + 'img/' + COMPARTILHAR, "datePublished": "2026-12-24", "dateModified": HOJE, "author": {"@id": BASE + "#loja"}, "publisher": {"@id": BASE + "#loja"}, "mainEntityOfPage": "{url}", "inLanguage": "pt-BR"}])
 lista = ''.join(f'<li><h2><a href="{r}guias/{g["slug"]}/">{g["nome"]}</a></h2><p>{g["resumo"]}</p></li>' for g in GUIAS)
 pagina('guias', 'Guias para montar e manter a oficina | RCM Distribuidora', 'Guias da RCM para quem monta ou mantém oficina: pé-direito e piso para elevador automotivo, manutenção de elevador e rede de ar comprimido.', f'<div class="prod"><div class="meio guia"><nav class="trilha" aria-label="Você está em"><a href="{r}">Início</a><span aria-hidden="true">/</span>Guias</nav><h1>Guias para montar e manter a oficina</h1><ul class="lista-guias">{lista}</ul></div></div>', MSG, nome='Guias')
 pagina('privacidade', 'Política de privacidade | RCM Distribuidora', 'Como a RCM Distribuidora usa os dados deixados neste site.', f'<section class="secao prod"><div class="meio texto">{PRIVACIDADE}</div></section>', MSG, nome='Política de privacidade', contato=False)

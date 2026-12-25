@@ -1,4 +1,4 @@
-"""Monta o topo (fachada), as fotos escolhidas no WhatsApp e as máquinas em camadas (peças que se movem).
+"""Monta as fotos escolhidas no WhatsApp e as máquinas em camadas (peças que se movem).
 Uso: py -I fontes/preparar_maquinas.py     Originais: ../originais (fora do repositório) e RCM/SOCIAL MEDIA/MADRUGADA 28-11/recortes"""
 import os, sys, numpy as np
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter, ImageDraw
@@ -8,13 +8,6 @@ REC = os.path.join(RAIZ, 'RCM', 'SOCIAL MEDIA', 'MADRUGADA 28-11', 'recortes')
 def grava(im, nome, q=80): im.save(f'{SAI}/{nome}.webp', quality=q, method=6); print(nome, im.size, os.path.getsize(f'{SAI}/{nome}.webp') // 1024, 'KB')
 def poli(tam, pts, pluma=.8):
     m = Image.new('L', (tam[0] * 2, tam[1] * 2)); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in pts], fill=255); return m.resize(tam, Image.LANCZOS).filter(ImageFilter.GaussianBlur(pluma))
-
-# --- topo: loja e caminhão centralizados, com a cidade em volta (originais/montar_fachada_cidade.py)
-h = Image.open(f'{ORI}/fachada-cidade.png').convert('RGB'); W, H = h.size; TOPO = 'rcm-distribuidora-fachada-caminhao-elevadores'
-l = h.crop((0, 130, W, 1130))
-for larg, suf, q in ((2400, '', 80), (1400, '-1400', 78)): grava(l.resize((larg, round(larg * l.height / l.width)), Image.LANCZOS), TOPO + suf, q)
-c = h.crop((600, 130, 2335, 1170)); grava(c.resize((900, 540), Image.LANCZOS), TOPO + '-cel', 78)
-h.crop((480, 110, 2455, 1147)).resize((1200, 630), Image.LANCZOS).save(f'{SAI}/compartilhar.jpg', quality=86)
 
 # --- fotos do WhatsApp da equipe
 def melhora(im):
